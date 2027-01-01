@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 运行期数据与凭据（绝不入库）
+data/
+*.db
+*.env
+srvpanel-credentials.txt
+*.panelbak
+*.pantmp
+*.log

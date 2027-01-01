@@ -1,0 +1,19 @@
+[Unit]
+Description=srvpanel Web Admin Panel
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/srvpanel
+Environment=PYTHONUNBUFFERED=1
+Environment=SP_PORT=8090
+EnvironmentFile=-/opt/srvpanel/data/srvpanel.env
+ExecStart=/bin/sh -c 'exec /opt/srvpanel/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port ${SP_PORT} --workers 1'
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
